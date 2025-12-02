@@ -16,7 +16,7 @@ echo "✅ Staged all changes (including README update)."
 
 # ✨ Print Conventional Commit Types
 echo -e "\n📚 Conventional Commit Types:"
-echo "feat: A new feature for the user."
+echo "feat: A new feature."
 echo "fix: A bug fix."
 echo "docs: Documentation only changes."
 echo "style: Changes that do not affect the meaning of the code."
@@ -24,8 +24,8 @@ echo "refactor: A code change that neither fixes a bug nor adds a feature."
 echo "perf: A code change that improves performance."
 echo "test: Adding missing tests or correcting existing tests."
 echo "build: Changes that affect the build system or external dependencies."
-echo "ci: Changes to our CI configuration files and scripts."
-echo "chore: Other changes that don’t modify src or test files."
+echo "ci: Changes to CI configuration files and scripts."
+echo "chore: Other changes that do not modify src or test files."
 echo "revert: Reverts a previous commit."
 
 # ✨ Enforce valid type input (only accept specified types)
