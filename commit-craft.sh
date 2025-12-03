@@ -3,16 +3,34 @@
 # Usage: Run and follow the prompts, input 'xxx' to finish the description
 # Note: The script will first ask about README update, only run 'git add .' if updated (to avoid accidental operations)
 
-# Ask: Did you update the README? (y/n)
-read -p "✨ Did you update the README? (y/n) " readme
-if [[ "$readme" != "y" ]]; then
-    echo "🚫 Okay, no changes made. Exiting. (Maybe you forgot to update README? 😄)"
-    exit 0
+# Ask whether this script should run git add
+read -p "✨ Do you want this script to run git add for you? (y/n) " run_add
+if [[ "$run_add" == "y" ]]; then
+    script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+    echo "📁 Script directory: $script_dir"
+    while true; do
+        read -p "📂 Enter the file or directory to add: " add_target
+        if [[ -z "$add_target" ]]; then
+            echo "⚠️  Please enter a non-empty path."
+            continue
+        fi
+        if [[ ! -e "$add_target" ]]; then
+            echo "❌ Path '$add_target' does not exist. Please try again."
+            continue
+        fi
+        echo "👉 Will run: git add '$add_target'"
+        read -p "✅ Proceed with this path? (y/n) " confirm_add
+        if [[ "$confirm_add" == "y" ]]; then
+            git add "$add_target"
+            echo "✅ Staged: $add_target"
+            break
+        else
+            echo "🔄 Okay, let's choose a different path."
+        fi
+    done
+else
+    echo "⏭️  Skipping git add step as requested."
 fi
-
-# Execute git add . (only after confirming README update!)
-git add .
-echo "✅ Staged all changes (including README update)."
 
 # ✨ Print Conventional Commit Types
 echo -e "\n📚 Conventional Commit Types:"
