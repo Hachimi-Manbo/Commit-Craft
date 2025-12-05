@@ -1,4 +1,8 @@
 #!/bin/bash
+set -euo pipefail
+
+# Print current working directory for clarity
+echo "📍 Current working directory: $(pwd)"
 
 # Usage: Run and follow the prompts, input 'xxx' to finish the description
 # Note: The script will first ask about README update, only run 'git add .' if updated (to avoid accidental operations)
@@ -6,16 +10,14 @@
 # Ask whether this script should run git add
 read -p "✨ Do you want this script to run git add for you? (y/n) " run_add
 if [[ "$run_add" == "y" ]]; then
-    script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-    echo "📁 Script directory: $script_dir"
     while true; do
-        read -p "📂 Enter the file or directory to add: " add_target
+        read -p "📂 Enter the file or directory to add (relative to $(pwd)): " add_target
         if [[ -z "$add_target" ]]; then
             echo "⚠️  Please enter a non-empty path."
             continue
         fi
         if [[ ! -e "$add_target" ]]; then
-            echo "❌ Path '$add_target' does not exist. Please try again."
+            echo "❌ Path '$add_target' does not exist in $(pwd). Please try again."
             continue
         fi
         echo "👉 Will run: git add '$add_target'"
